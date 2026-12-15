@@ -1,8 +1,8 @@
 // Renderer frame Bagian 1 Menu Umpan Mahal — three.js headless Chrome, deterministik per waktu.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import puppeteer from 'puppeteer-core';
-const FPS=30, DUR=17.86, TOTAL=Math.round(DUR*FPS); // 536 frame
-const from=Number(process.env.FROM||0), to=Number(process.env.TO||TOTAL-1);
+const FPS=30, DUR=15.74, TOTAL=Math.ceil(DUR*FPS); // 473 frame, chunk terakhir berhenti di frame 472
+const from=Number(process.env.FROM||0), to=Math.min(Number(process.env.TO||TOTAL-1),TOTAL-1);
 const outDir=process.env.OUT||'frames';
 fs.mkdirSync(outDir,{recursive:true});
 const root=process.cwd();

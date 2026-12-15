@@ -468,16 +468,16 @@ for(let x=-18;x<=18;x+=3){const h=sph(0.55,M.leaf,x,0.55,13.4);h.scale.set(1.3,0
 
 // ---------- pejalan kaki random sering lewat (seberang jalan) ----------
 const pedDefs=[
- {shirt:0xd94f70,hairStyle:'bun',hair:0x2b2118,dir:1,z:11.7,speed:1.55,start:-3.4,carry:'bag'},
- {shirt:0x2e7d6b,hairStyle:'flatcap',dir:-1,z:12.25,speed:1.35,start:1.2,carry:null},
- {shirt:0xf2b83b,hairStyle:'cap',dir:1,z:11.7,speed:1.7,start:3.4,carry:'phone'},
- {shirt:0x7a5fb0,hairStyle:'curly',hair:0x201612,dir:-1,z:11.7,speed:1.45,start:6.9,carry:'bag'},
- {shirt:0xe86a4a,hairStyle:'cap',dir:1,z:12.25,speed:2.5,start:7.8,scale:0.66,carry:null}, // anak berlari
- {shirt:0x3a7bd5,hairStyle:'hat',dir:-1,z:12.25,speed:1.3,start:9.6,carry:null},
- {shirt:0x8a3324,hairStyle:'bun',hair:0x4a2c17,dir:1,z:11.7,speed:1.5,start:13.1,carry:'bag'},
- {shirt:0x4a6b8a,hairStyle:'cap',dir:-1,z:12.25,speed:1.6,start:13.6,carry:'phone'},
- {shirt:0x3f9e6b,hairStyle:'curly',hair:0x2b2118,dir:1,z:11.7,speed:1.45,start:15.2,carry:null},
- {shirt:0xc95f3d,hairStyle:'flatcap',dir:-1,z:12.25,speed:1.4,start:16.4,carry:'bag'},
+ {shirt:0xd94f70,hairStyle:'bun',hair:0x2b2118,dir:1,z:11.7,speed:1.55,start:-5.2,carry:'bag'},
+ {shirt:0x2e7d6b,hairStyle:'flatcap',dir:-1,z:12.25,speed:1.35,start:5.5,carry:null},
+ {shirt:0xf2b83b,hairStyle:'cap',dir:1,z:11.7,speed:1.7,start:1.4,carry:'phone'},
+ {shirt:0x7a5fb0,hairStyle:'curly',hair:0x201612,dir:-1,z:11.7,speed:1.45,start:6.2,carry:'bag'},
+ {shirt:0xe86a4a,hairStyle:'cap',dir:1,z:12.25,speed:2.5,start:5.4,scale:0.66,carry:null}, // anak berlari
+ {shirt:0x3a7bd5,hairStyle:'hat',dir:-1,z:12.25,speed:1.3,start:13.4,carry:null},
+ {shirt:0x8a3324,hairStyle:'bun',hair:0x4a2c17,dir:1,z:11.7,speed:1.5,start:15.6,carry:'bag'},
+ {shirt:0x4a6b8a,hairStyle:'cap',dir:-1,z:12.25,speed:1.6,start:13.1,carry:'phone'},
+ {shirt:0x3f9e6b,hairStyle:'curly',hair:0x2b2118,dir:1,z:11.7,speed:1.45,start:15.9,carry:null},
+ {shirt:0xc95f3d,hairStyle:'flatcap',dir:-1,z:12.25,speed:1.4,start:14.9,carry:'bag'},
 ];
 const peds=pedDefs.map((d,i)=>{
  const c=character({shirt:d.shirt,hairStyle:d.hairStyle,hair:d.hair});
@@ -493,7 +493,7 @@ const peds=pedDefs.map((d,i)=>{
 const cupProp=new THREE.Group();scene.add(cupProp); // cangkir serah-terima Bu Sari->pembeli
 cyl(0.12,0.09,0.15,M.white,0,0,0,cupProp);cyl(0.105,0.105,0.03,M.bean,0,0.085,0,cupProp);
 function pedestrians(t){
- const flash=false; // B2 masa kini: pejalan kaki sering lewat di seberang jalan
+ const flash=false; // B3 masa kini: pejalan kaki sering lewat di seberang jalan
  peds.forEach((d,i)=>{
   const lt=t-d.start;
   const span=26,dist=lt*d.speed*(flash?0.8:1);
@@ -568,7 +568,7 @@ function actor(c,x,z,ry,o={}){
   u.headG.position.y=2.42+Math.abs(Math.cos(ph-0.4))*0.03*walk;
   if(o.expr)expr(c,...o.expr);
 }
-function hideAll(){[buSari,custA,custB,custC,custD,custE].forEach(c=>c.visible=false);wallet.visible=false;tray.visible=false;cupProp.visible=false;sultanPanel.visible=false;ladder.visible=false;goldCup.visible=false;graph.visible=false;qMark.visible=false;hammer.visible=false;calPages.forEach(b=>b.visible=false);sparkles.forEach(sp=>sp.visible=false);greenGlow.material.opacity=0;}
+function hideAll(){[buSari,custA,custB,custC,custD,custE].forEach(c=>c.visible=false);wallet.visible=false;tray.visible=false;cupProp.visible=false;sultanPanel.visible=false;ladder.visible=false;goldCup.visible=false;graph.visible=false;qMark.visible=false;hammer.visible=false;calPages.forEach(b=>b.visible=false);sparkles.forEach(sp=>sp.visible=false);greenGlow.material.opacity=0;b3Props.forEach(o=>o.visible=false);}
 function grade(flash){
   sun.intensity=flash?1.85:2.6;sun.color.set(flash?0xf2c49b:0xffb877);
   scene.fog.color.set(flash?0xe8b48c:0xf0b183);
@@ -600,11 +600,11 @@ function ambience(t){
 }
 // Kamera kunci per shot (dari frame revisi yang disetujui)
 const CAM={
- s6a:{c:[7.5,3.2,13.5],l:[-1.8,1.8,1.2],f:54}, s6b:{c:[6.2,4.6,12.0],l:[-2.4,2.0,1.3],f:52},
- s7a:{c:[-0.4,2.5,8.2],l:[-2.95,1.95,1.55],f:50},s7b:{c:[4.6,3.4,6.8],l:[0.9,1.9,-0.7],f:48},
- s8a:{c:[6.8,3.0,9.5],l:[1.0,1.8,-0.6],f:52},  s8b:{c:[-2.8,3.0,10.0],l:[0.8,1.7,-0.4],f:52},
- s9a:{c:[10.5,6.5,13.0],l:[3.2,1.4,1.2],f:55},  s9b:{c:[8.6,4.2,12.4],l:[3.3,1.5,1.4],f:53},
- s10a:{c:[2.5,2.7,11.0],l:[-0.8,1.9,1.8],f:50},s10b:{c:[3.8,2.8,10.5],l:[-0.6,1.9,1.9],f:49},
+ s11a:{c:[7.4,3.7,14.2],l:[-0.5,2.2,1.6],f:54},s11b:{c:[4.6,3.6,13.8],l:[-0.2,2.4,1.9],f:53},
+ s12a:{c:[-5.8,2.9,12.2],l:[-1.2,2.0,1.8],f:52},s12b:{c:[3.2,3.1,12.6],l:[-1.0,2.0,1.9],f:52},
+ s13a:{c:[-6.8,3.2,13.2],l:[-1.6,2.1,1.7],f:54},s13b:{c:[-7.8,5.8,15.2],l:[-1.7,2.4,1.7],f:55},
+ s14a:{c:[5.2,2.8,12.0],l:[-0.7,1.9,0.8],f:54},s14b:{c:[3.0,2.3,10.5],l:[-0.9,1.6,-0.6],f:55},
+ s15a:{c:[8.4,4.9,14.0],l:[0.1,2.0,1.7],f:54}, s15b:{c:[-7.2,5.3,15.4],l:[0.1,2.0,1.7],f:54},
 };
 function shotCam(a,b,t){
   const k=smoother(t);
@@ -674,119 +674,274 @@ greenGlow.rotation.y=0.34;greenGlow.castShadow=false;
 const hammer=new THREE.Group();scene.add(hammer);
 cyl(0.035,0.035,0.42,M.darkWood,0,0,0,hammer);box(0.24,0.13,0.13,M.steelD,0,0.26,0,hammer);
 
+// ---------- properti BAGIAN 3: animasi penjelasan in-world ----------
+// S11 otak kecil menimbang dua label harga (di atas kepala pelanggan, gelembung pikiran)
+const brainG=new THREE.Group();scene.add(brainG);
+const brainMat=mat(0xf2a7b8,0.65);
+const brainBody=sph(0.42,brainMat,0,0,0,brainG);brainBody.scale.set(1.15,0.85,0.95);
+[[-0.3,0.22,0.1],[0,0.34,0.05],[0.3,0.22,0.1],[-0.42,0,0],[0.42,0,0],[-0.18,0.3,-0.22],[0.2,0.3,-0.22]].forEach(([x,y,z])=>{
+ const b=sph(0.2,brainMat,x,y,z,brainG);b.scale.y=0.8;});
+const brainEyes=[];[-0.16,0.16].forEach(x=>{const e=sph(0.055,mat(0x17150f,0.35),x,0.02,0.4,brainG);
+ e.scale.set(0.85,1.3,0.45);e.castShadow=false;brainEyes.push(e);});
+const brainMouth=mesh(new THREE.TorusGeometry(0.1,0.025,8,20,Math.PI),mat(0x7a3049,0.6),0,-0.16,0.4,brainG);
+brainMouth.rotation.z=Math.PI;brainMouth.castShadow=false;
+cyl(0.035,0.035,0.55,M.darkWood,0,0.55,0,brainG); // tiang timbangan dari otak
+const beamG=new THREE.Group();beamG.position.set(0,0.85,0);brainG.add(beamG);
+const beamBar=cyl(0.035,0.035,2.1,M.brass,0,0,0,beamG);beamBar.rotation.z=Math.PI/2;
+sph(0.09,M.gold,0,0.02,0,beamG);
+function priceTag(txt,bg,fg){return textBoard(0.92,0.52,(x,w,h)=>{
+ x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle=fg;x.lineWidth=12;x.strokeRect(14,14,w-28,h-28);
+ x.fillStyle=fg;x.font='900 150px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+6);});}
+function makePan(tag){const g=new THREE.Group();
+ cyl(0.018,0.018,0.5,M.darkWood,-0.22,-0.25,0,g).rotation.z=0.42;
+ cyl(0.018,0.018,0.5,M.darkWood,0.22,-0.25,0,g).rotation.z=-0.42;
+ const dish=cyl(0.42,0.3,0.09,M.brass,0,-0.52,0,g,24);
+ tag.position.set(0,-0.18,0.05);g.add(tag);return g;}
+const pan95=makePan(priceTag('Rp95.000','#2b1d12','#ffd970'));pan95.position.set(-0.85,0,0);beamG.add(pan95);
+const pan45=makePan(priceTag('Rp45.000','#14584e','#d8ffd8'));pan45.position.set(0.85,0,0);beamG.add(pan45);
+const thoughtBubbles=[0.09,0.14,0.2].map(r=>{const b=sph(r,mat(0xffffff,0.4),0,0,0);b.castShadow=false;return b;});
+// S12 cincin sorot + garis cahaya perbandingan pada papan harga
+function priceRing(color,y){const r=mesh(new THREE.TorusGeometry(0.62,0.04,10,40),
+ new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.95}),-2.917,y,1.66);
+ r.rotation.y=0.34;r.scale.set(1.4,0.62,1);r.castShadow=false;return r;}
+const ring95=priceRing(0xffd970,2.17),ring45=priceRing(0x39ff88,1.33);
+const cmpLine=cyl(0.025,0.025,0.84,new THREE.MeshBasicMaterial({color:0xffe9a8}),-2.917,1.75,1.7);
+cmpLine.castShadow=false;
+const cmpDot=sph(0.09,new THREE.MeshBasicMaterial({color:0xfff3b0}),-2.917,2.17,1.74);cmpDot.castShadow=false;
+const gazeLine=cyl(0.014,0.014,1,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55}),0,0,0);
+gazeLine.castShadow=false;
+function setBeam(m,a,b){const A=V3(a),B=V3(b),d=B.clone().sub(A);
+ m.position.copy(A).addScaledVector(d,0.5);m.scale.set(1,d.length(),1);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
+// S13 tiang pengukur patokan Rp95.000 + penanda separuh Rp45.000
+const rulerG=new THREE.Group();rulerG.position.set(-4.42,0.09,2.05);rulerG.rotation.y=0.34;scene.add(rulerG);
+const rulerBoard=textBoard(1.0,4.4,(x,w,h)=>{
+ x.fillStyle='#fff6e0';x.fillRect(0,0,w,h);x.strokeStyle='#8a5a00';x.lineWidth=10;x.strokeRect(10,10,w-20,h-20);
+ x.fillStyle='#c0392b';for(let i=0;i<=10;i++){const y=40+i*(h-80)/10;x.fillRect(18,y,i%5===0?w*0.62:w*0.38,12);}
+ x.fillStyle='#14584e';x.fillRect(10,h/2-14,w-20,28);});
+rulerBoard.position.set(0,2.2,0);rulerG.add(rulerBoard);
+const rulerBase=box(1.1,0.18,0.8,M.darkWood,-4.42,0.18,2.05);rulerBase.rotation.y=0.34;
+const tag95Top=priceTag('Rp95.000','#2b1d12','#ffd970');tag95Top.rotation.y=0.34;scene.add(tag95Top);
+const tag45Half=priceTag('Rp45.000','#14584e','#d8ffd8');tag45Half.rotation.y=0.34;scene.add(tag45Half);
+const halfDashes=[];for(let i=0;i<6;i++){const d=box(0.2,0.05,0.05,new THREE.MeshBasicMaterial({color:0x39ff88}),0,0,0);
+ d.castShadow=false;halfDashes.push(d);}
+// S14 proses membuat kopi: biji, aliran espresso, pitcher susu, cangkir, uap
+const beanBits=[];for(let i=0;i<12;i++){const b=sph(0.07,M.bean,0,0,0);b.scale.set(1,0.75,1.3);beanBits.push(b);}
+const groundsStream=cyl(0.08,0.13,0.42,mat(0x4a2c17,0.9),0.15,1.52,-0.5);groundsStream.castShadow=false;
+const espStreams=[-1.45,-1.15].map(x=>{const s=cyl(0.04,0.055,0.38,mat(0x6b3a1a,0.35),x,1.56,-0.55);
+ s.castShadow=false;return s;});
+const brewCup=new THREE.Group();scene.add(brewCup);
+cyl(0.17,0.13,0.2,M.white,0,0.1,0,brewCup,24);
+cyl(0.2,0.22,0.035,M.white,0,0.02,0,brewCup,24);
+const coffeeSurf=cyl(0.145,0.145,0.03,mat(0x4a2c17,0.3),0,0.19,0,brewCup,24);
+const latteHeart=new THREE.Group();latteHeart.position.set(0,0.215,0);brewCup.add(latteHeart);
+[-0.045,0.045].forEach(x=>{const s=sph(0.055,mat(0xfff6e0,0.5),x,0,0.03,latteHeart);s.scale.set(1,0.3,1);});
+const heartTip=mesh(new THREE.ConeGeometry(0.07,0.14,12),mat(0xfff6e0,0.5),0,0,-0.05,latteHeart);
+heartTip.rotation.x=-Math.PI/2;heartTip.scale.y=1;heartTip.scale.z=0.3;
+const cupHandle=mesh(new THREE.TorusGeometry(0.09,0.028,8,18,Math.PI),M.white,0.19,0.11,0,brewCup);
+cupHandle.rotation.z=-Math.PI/2;
+const pitcher=new THREE.Group();scene.add(pitcher);
+cyl(0.13,0.16,0.26,M.steel,0,0.13,0,pitcher,22);
+const pSpout=mesh(new THREE.ConeGeometry(0.07,0.16,12),M.steel,-0.16,0.27,0,pitcher);pSpout.rotation.z=1.1;
+const pHandle=mesh(new THREE.TorusGeometry(0.09,0.025,8,18,Math.PI),M.steelD,0.17,0.15,0,pitcher);
+pHandle.rotation.z=-Math.PI/2;
+const milkStream=cyl(0.035,0.05,1,mat(0xfffaf0,0.4),0,0,0);milkStream.castShadow=false;
+const brewSteam=[];for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial(
+ {map:steamTex,transparent:true,opacity:0.5,depthWrite:false}));sp.userData.i=i;scene.add(sp);brewSteam.push(sp);}
+// S15 umpan pancing emas + papan MENU UMPAN
+const lureG=new THREE.Group();scene.add(lureG);
+const lureMat=new THREE.MeshStandardMaterial({color:0xf2b83b,roughness:0.35,metalness:0.55,emissive:0x9a6200,emissiveIntensity:0.65});
+const lureBody=sph(0.24,lureMat,0,0,0,lureG);lureBody.scale.set(1.7,0.75,0.55);
+const lureTail=mesh(new THREE.ConeGeometry(0.2,0.42,4),lureMat,-0.52,0,0,lureG);
+lureTail.rotation.z=Math.PI/2;lureTail.scale.z=0.3;
+sph(0.05,mat(0x17150f,0.35),0.3,0.07,0.11,lureG);
+const lureHook=mesh(new THREE.TorusGeometry(0.13,0.03,8,20,Math.PI*1.25),M.steelD,0.05,-0.3,0,lureG);
+lureHook.rotation.z=Math.PI*0.85;
+const rodLine=cyl(0.012,0.012,1,mat(0xf5eeda,0.6),0,0,0);rodLine.castShadow=false;
+const rod=cyl(0.03,0.045,1,M.darkWood,0,0,0);
+const menuUmpanBoard=textBoard(2.3,0.78,(x,w,h)=>{
+ x.fillStyle='#2b1d12';x.fillRect(0,0,w,h);x.strokeStyle='#f2b83b';x.lineWidth=12;x.strokeRect(16,16,w-32,h-32);
+ x.fillStyle='#ffd970';x.font='900 150px Georgia,serif';x.textAlign='center';x.textBaseline='middle';
+ x.fillText('MENU UMPAN',w/2,h/2+8);});
+menuUmpanBoard.position.set(0.55,1.22,5.05);menuUmpanBoard.rotation.y=0.06;scene.add(menuUmpanBoard);
+const b3Props=[brainG,ring95,ring45,cmpLine,cmpDot,gazeLine,rulerG,rulerBase,tag95Top,tag45Half,
+ groundsStream,pitcher,milkStream,brewCup,lureG,rodLine,rod,menuUmpanBoard,
+ ...thoughtBubbles,...halfDashes,...beanBits,...espStreams,...brewSteam];
+
 let NOW=0;
 function renderFrame(t){
   NOW=t;hideAll();ambience(t);pedestrians(t);
-  boardOld.visible=t<2.35;boardNow.visible=t>=2.35;crown.visible=t>=2.35;
-  if(t<2.82){ // ---- S6 Bu Sari memasang papan menu baru, warna menghangat (flashback->kini)
-    gradeMix(seg(t,1.5,2.6));shotCam(CAM.s6a,CAM.s6b,t/2.82);
-    ladder.visible=true;sultanPanel.visible=t<2.35;hammer.visible=true;
-    const lift=seg(t,0.35,1.55),tap=seg(t,1.6,2.3);
-    sultanPanel.position.set(lerp(-1.75,-2.93,lift),lerp(2.15,2.36,lift),lerp(2.5,1.62,lift));
-    sultanPanel.rotation.y=lerp(0.7,0.34,lift);sultanPanel.rotation.z=(1-lift)*0.12;
-    const hammering=tap>0&&tap<1?Math.abs(Math.sin(t*11))*0.55:0;
-    actor(buSari,-1.62,2.45,-2.35,{y:0.62,seed:1,
-      armL:[-2.15,0.5],armR:[-2.3+hammering,-0.35],
-      head:[-0.18,0.15],expr:[lerp(0.5,1.3,seg(t,2.2,2.6)),-0.1,1.08]});
-    hammer.position.set(-2.05,3.15+hammering*0.35,2.05);hammer.rotation.z=0.7-hammering;
-    const turn=seg(t,1.2,1.9);
-    actor(custA,0.95,2.25,lerp(2.9,2.35,turn),{y:0.09,seed:2,head:[-0.1,-0.3*turn],
-      armR:[-1.2*seg(t,2.0,2.4),-0.3],expr:[lerp(0.4,0.85,turn),-0.25*turn,1+0.25*turn]});
-    actor(custB,3.7,2.35,lerp(-2.6,-2.15,turn),{y:0.09,seed:3,head:[-0.08,0.25*turn],
-      expr:[lerp(0.45,0.9,turn),-0.2*turn,1+0.2*turn]});
-    actor(custD,3.4,4.6,2.6,{y:-0.42,armL:[-1.15,0.25],armR:[-1.15,-0.25],head:[-0.12,-0.4*turn],expr:[0.8,0,1.1]});
-  }else if(t<7.42){ // ---- S7 papan Sultan berkilau emas, orbit cangkir mewah
-    gradeMix(1);
-    if(t<5.05)shotCam(CAM.s6b,CAM.s7a,seg(t,2.82,5.05)); // push-in papan utuh, melambat
-    else shotCam(CAM.s7a,CAM.s7b,seg(t,5.05,7.42));          // orbit ke cangkir emas
-    goldCup.visible=true;
-    const glow=seg(t,3.0,3.8);
-    sparkles.forEach((sp,i)=>{sp.visible=true;const a=t*1.6+i*0.9;
-      const cx=t<5.05?-2.95:1.1,cy=t<5.05?2.35:2.3,cz=t<5.05?1.9:-0.88;
-      sp.position.set(cx+Math.cos(a)*(0.85+0.2*Math.sin(t*3+i)),cy+Math.sin(t*2.2+i*1.7)*0.55,cz+Math.sin(a)*0.35);
-      sp.scale.setScalar((0.7+0.6*Math.abs(Math.sin(t*4+i)))*glow);});
-    actor(buSari,-1.35,1.15,0.75,{y:0.09,seed:1,armR:[-2.35,-0.45],armL:[-0.4,0.35],
-      bob:Math.abs(Math.sin(t*3.2))*0.035,head:[-0.12,-0.3],expr:[1.35,-0.1,1.12]});
-    actor(custA,0.95,2.25,2.35,{y:0.09,seed:2,head:[-0.16,0.1],armR:[-1.25,-0.3],
-      expr:[0.55,-0.4,1.35]}); // kagum melihat harga 95 ribu
-    actor(custB,3.7,2.35,-2.15,{y:0.09,seed:3,head:[-0.14,-0.15],
-      armL:[-2.2*seg(t,4.2,4.7),0.45],expr:[0.7,-0.3,1.3]});
-  }else if(t<11.02){ // ---- S8 cangkir emas jarang dipesan, kalender berganti
-    gradeMix(1);shotCam(CAM.s8a,CAM.s8b,(t-7.42)/3.6); // tracking melewati etalase
-    goldCup.visible=true;
-    calPages[Math.min(3,Math.floor((t-7.42)/0.95))].visible=true;
-    sparkles.forEach((sp,i)=>{sp.visible=i<6;const a=t*1.2+i*1.05;
-      sp.position.set(1.1+Math.cos(a)*0.5,2.3+Math.sin(t*2+i)*0.3,-0.88+Math.sin(a)*0.25);
-      sp.scale.setScalar(0.55);});
-    const order=seg(t,8.3,9.0),serve=seg(t,9.4,10.2);
-    actor(custA,lerp(0.95,1.55,seg(t,7.42,8.3)),lerp(2.25,1.15,seg(t,7.42,8.3)),
-      lerp(2.35,3.05,seg(t,7.42,8.3)),
-      {walk:seg(t,7.42,7.8)*(1-seg(t,8.0,8.35)),phase:t*4.2,swing:0.45,y:0.09,seed:2,
-       armR:[-1.5*order,-0.35],head:[0,0.3*order],expr:[0.85,0,1.05]}); // menunjuk menu Senja, bukan Sultan
-    actor(buSari,1.85,-1.85,0.15,{seed:1,armR:[-1.25*serve,-0.3],armL:[-0.5,0.35],
-      head:[0.12*serve,-0.2],expr:[1.1,-0.05,1.05]});
-    cupProp.visible=serve>0;
-    cupProp.position.set(lerp(1.95,1.72,serve),1.5,lerp(-0.5,0.35,serve));
-    const ex=lerp(-0.6,0.4,seg(t,8.0,10.8)),ez=2.15;
-    actor(custE,ex,ez,1.57,{walk:0.85*seg(t,8.0,8.5)*(1-seg(t,10.3,10.8)),phase:t*4.0,swing:0.44,y:0.09,seed:5,
-      armL:[-1.35,0.55],armR:[-0.35,-0.2],head:[0,-0.35],expr:[1.0,0,1.05]});
-    tray.visible=true;tray.position.set(ex+0.62,1.66,ez);tray.rotation.y=1.57;
-    actor(custC,-3.15,3.5,2.95,{y:-0.42,armL:[-1.1,0.25],armR:[-1.15,-0.25],
-      head:[Math.sin(t*1.8)*0.08,0.3],expr:[0.95,0,1.0]});
-  }else if(t<14.94){ // ---- S9 penjualan Rp45.000 melonjak: grafik naik + antrean kasir
-    gradeMix(1);shotCam(CAM.s9a,CAM.s9b,(t-11.02)/3.92); // drone orbit grafik turun ke antrean
-    graph.visible=true;
-    const rise=seg(t,11.55,13.9);
-    bars.forEach((b,i)=>{const h=0.15+rise*(0.2+i*0.22);b.scale.y=h;b.position.y=1.15+h/2;});
-    arrow.position.y=1.95+rise*0.75;arrow.rotation.z=-0.7+Math.sin(t*5)*0.06;
-    actor(buSari,2.4,-1.85,0.1,{seed:1,bob:Math.abs(Math.sin(t*5.2))*0.05,
-      armR:[-1.35+Math.sin(t*6.5)*0.35,-0.35],armL:[-1.0+Math.cos(t*6.5)*0.3,0.4],
-      head:[0.14,Math.sin(t*2.4)*0.25],expr:[1.3,-0.12,1.15]}); // kewalahan tersenyum
-    actor(custA,1.9,0.85,3.14,{y:0.09,seed:2,armR:[-1.3,-0.3],armL:[-0.8,0.35],
-      head:[0.1,0],expr:[1.25,-0.05,1.1]});
-    cupProp.visible=true;cupProp.position.set(2.05,1.52,-0.15);
-    // antrean masuk lewat lajur bebas meja/kursi
-    const q1=seg(t,11.2,12.9);
-    actor(custB,lerp(5.9,1.9,q1),lerp(1.1,1.95,q1),lerp(-1.75,3.14,seg(t,12.4,13.1)),
-      {walk:seg(t,11.2,11.6)*(1-seg(t,12.5,13.0)),phase:t*4.4,swing:0.46,y:0.09,seed:3,
-       head:[0,0.2],expr:[1.05,0,1.08]});
-    const q2a=seg(t,11.5,12.7),q2b=seg(t,12.7,13.9);
-    const cx=q2b>0?lerp(-1.2,1.9,q2b):lerp(-4.9,-1.2,q2a);
-    const cz=q2b>0?lerp(0.65,2.95,q2b):0.65;
-    actor(custC,cx,cz,q2b>0?lerp(1.57,3.14,seg(t,13.4,14.1)):1.57,
-      {walk:seg(t,11.5,11.9)*(1-seg(t,13.5,14.0)),phase:t*4.4+1.9,swing:0.46,y:0.09,seed:4,
-       head:[0,-0.15],expr:[1.0,0,1.05]});
-    const q3=seg(t,12.0,13.8);
-    actor(custD,lerp(6.3,3.3,q3),lerp(2.5,2.55,q3),-1.57,
-      {walk:seg(t,12.0,12.4)*(1-seg(t,13.4,13.9)),phase:t*4.4+3.4,swing:0.46,y:0.09,seed:6,
-       head:[0,0.25],expr:[1.05,0,1.08]});
-    actor(custE,-0.9,1.9,2.2,{y:0.09,seed:5,armL:[-1.35,0.55],armR:[-0.35,-0.2],expr:[1.15,0,1.08]});
-    tray.visible=true;tray.position.set(-0.42,1.66,1.55);tray.rotation.y=2.2;
-  }else{ // ---- S10 menatap dua papan bergantian, tanda tanya, Rp45.000 menyala hijau
-    gradeMix(1);
-    if(t<16.0)shotCam(CAM.s9b,CAM.s10a,seg(t,14.94,16.0));
-    else shotCam(CAM.s10a,CAM.s10b,seg(t,16.0,17.86)); // push-in wajah bingung, papan tetap di frame
-    const snap=Math.sin((t-14.94)*2.6); // tatapan bergantian 95 <-> 45
-    actor(custA,0.35,2.9,2.55,{y:0.09,seed:2,
-      head:[-0.2+0.24*Math.max(0,snap),0.45*snap,0.14*snap],
-      armR:[-2.6,-0.55],expr:[0.15,-0.55,1.3]}); // garuk kepala bingung
-    qMark.visible=true;
-    qMark.position.set(0.35,3.55+Math.sin(t*3.4)*0.09,2.9);
-    qMark.rotation.y=0.55;qMark.rotation.z=Math.sin(t*2.8)*0.1;
-    const pulse=0.16+0.13*Math.sin(t*4.6);
-    greenGlow.material.opacity=seg(t,15.6,16.4)*pulse;
-    actor(buSari,2.4,-1.85,0.35,{seed:1,armL:[-0.5,0.35],armR:[-0.9,-0.3],
-      head:[0.05,-0.3],expr:[1.2,-0.08,1.1]}); // senyum tahu
-    actor(custB,1.9,1.95,3.14,{y:0.09,seed:3,head:[-0.14,0.4*snap],expr:[0.5,-0.35,1.2]});
-    actor(custC,1.9,2.95,3.14,{y:0.09,seed:4,head:[-0.1,-0.35*snap],expr:[0.6,-0.3,1.15]});
-    graph.visible=true;
-    bars.forEach((b,i)=>{const h=0.35+i*0.22;b.scale.y=h;b.position.y=1.15+h/2;});
-    arrow.position.y=2.7;
+  boardOld.visible=false;boardNow.visible=true;crown.visible=true;gradeMix(1);
+  if(t<3.12){ // ---- S11 otak menimbang dua label harga (animasi penjelasan bergerak)
+    shotCam(CAM.s11a,CAM.s11b,seg(t,0,3.12)); // push-in kepala+otak, papan tetap kiri frame
+    const pop=backOut(seg(t,0.35,0.95));
+    const settle=seg(t,1.9,2.9);
+    actor(custA,2.55,2.45,2.75,{y:0.09,seed:2,armR:[-2.55,-0.5],armL:[-0.5,0.35],
+      head:[-0.28+0.1*Math.sin(t*2.2),0.35*Math.sin(t*2.2),0.12*Math.sin(t*2.2)],
+      expr:[lerp(0.15,0.85,settle),lerp(-0.55,-0.1,settle),1.3]}); // bingung -> mulai paham
+    brainG.visible=true;
+    brainG.position.set(2.55,3.48+Math.sin(t*2.4)*0.05,2.45);
+    brainG.rotation.y=0.35+Math.sin(t*1.8)*0.08;
+    brainG.scale.setScalar(Math.max(0.001,pop*1.15));
+    // timbangan berayun: label 95/45 naik-turun bergantian, lalu condong ke 45 (pilihan)
+    const tilt=Math.sin(t*3.1)*0.17*(1-settle*0.75)+0.13*settle;
+    beamG.rotation.z=tilt;
+    pan95.rotation.z=-tilt+Math.sin(t*3.1-0.7)*0.08; // piring tetap tegak + lag ayun
+    pan45.rotation.z=-tilt+Math.sin(t*3.1-0.7+Math.PI)*0.08;
+    brainEyes.forEach(e=>e.position.x=(e===brainEyes[0]?-0.16:0.16)+Math.sin(t*3.1)*0.045);
+    thoughtBubbles.forEach((b,i)=>{b.visible=pop>0.2;
+      b.position.set(2.55-0.12*i,3.08+i*0.2,2.45);b.scale.setScalar(pop*(1+0.12*Math.sin(t*4+i*2)));});
+    actor(buSari,2.4,-1.85,0.25,{seed:1,armR:[-0.9,-0.3],armL:[-0.5,0.35],
+      head:[0.02,-0.35],expr:[1.2,-0.08,1.1]}); // senyum tahu di kasir
+    actor(custD,4.95,2.25,-2.35,{y:0.09,armL:[-0.7,0.3],armR:[-0.7,-0.3],
+      head:[-0.15,0.3*Math.sin(t*2.2)],expr:[0.85,0,1.1]}); // duduk menonton, jauh dari jalur
+    const ex=lerp(5.2,4.05,seg(t,0.4,3.0));
+    actor(custE,ex,1.9,-1.57,{walk:0.85*seg(t,0.4,0.8)*(1-seg(t,2.6,3.05)),phase:t*4.0,swing:0.44,y:0.09,seed:5,
+      armL:[-1.35,0.55],armR:[-0.35,-0.2],head:[0,0.3],expr:[1.0,0,1.05]});
+    tray.visible=true;tray.position.set(ex-0.62,1.66,1.9);tray.rotation.y=-1.57;
+  }else if(t<6.22){ // ---- S12 garis cahaya perbandingan 95<->45 mengikuti mata
+    shotCam(CAM.s12a,CAM.s12b,seg(t,3.12,6.22)); // tracking horizontal, kamera melambat di papan
+    const ph=Math.sin((t-3.12)*2.9); // tatapan bergantian atas-bawah
+    const dotY=1.75+ph*0.42;
+    ring95.visible=ring45.visible=cmpLine.visible=cmpDot.visible=gazeLine.visible=true;
+    const up=Math.max(0,ph),dn=Math.max(0,-ph);
+    ring95.scale.set(1.4+up*0.22,0.62+up*0.1,1);ring95.material.opacity=0.45+up*0.55;
+    ring45.scale.set(1.4+dn*0.22,0.62+dn*0.1,1);ring45.material.opacity=0.45+dn*0.55;
+    cmpDot.position.y=dotY;cmpDot.scale.setScalar(1+0.35*Math.abs(Math.cos((t-3.12)*2.9)));
+    greenGlow.material.opacity=dn*0.3;
+    setBeam(gazeLine,[0.35,2.62,2.75],[-2.9,dotY,1.72]);
+    actor(custA,0.35,2.9,2.55,{y:0.09,seed:2,armR:[-1.15,-0.35],
+      head:[-0.22*ph,0.42*ph,0.1*ph],expr:[0.45,-0.45,1.3]}); // mata/kepala mengikuti garis
+    actor(custB,3.7,2.35,-2.15,{y:0.09,seed:3,head:[-0.18*ph,-0.3*ph],
+      armL:[-1.1,0.4],expr:[0.55,-0.35,1.25]});
+    actor(buSari,-0.6,-1.85,0.5,{seed:1,armR:[-1.9,-0.5],armL:[-0.4,0.35],
+      head:[-0.1,-0.45],expr:[1.25,-0.08,1.1]}); // menunjuk papan perbandingan
+    actor(custD,4.95,2.25,-2.35,{y:0.09,armL:[-0.7,0.3],armR:[-0.7,-0.3],
+      head:[-0.12,0.25*ph],expr:[0.85,0,1.1]});
+  }else if(t<9.28){ // ---- S13 tiang patokan 95 tumbuh, 45 tampak separuh
+    shotCam(CAM.s13a,CAM.s13b,seg(t,6.22,9.28)); // crane naik + pull-back perbandingan utuh
+    const grow=backOut(seg(t,6.55,7.9));
+    const half=seg(t,7.9,8.6);
+    rulerG.visible=rulerBase.visible=tag95Top.visible=true;
+    rulerG.scale.y=Math.max(0.02,grow);
+    tag95Top.position.set(-4.42,0.35+4.4*grow,2.0);
+    tag95Top.scale.setScalar(Math.max(0.001,backOut(seg(t,7.5,8.1))*1.35));
+    tag45Half.visible=half>0;
+    tag45Half.position.set(-4.42,0.35+2.2*grow,2.05);
+    tag45Half.scale.setScalar(Math.max(0.001,backOut(half)*1.35));
+    halfDashes.forEach((d,i)=>{d.visible=half>i/6;
+      d.position.set(-4.05+i*0.3,0.09+2.2*grow,2.02-i*0.055);d.rotation.y=0.34;});
+    goldCup.visible=true; // sisipan cangkir Sultan premium berasap di etalase
+    sparkles.forEach((sp,i)=>{sp.visible=i<6;const a=t*1.3+i*1.05;
+      sp.position.set(1.1+Math.cos(a)*0.5,2.35+Math.sin(t*2+i)*0.28,-0.88+Math.sin(a)*0.25);
+      sp.scale.setScalar(0.5);});
+    actor(custA,0.35,2.9,2.75,{y:0.09,seed:2,armR:[-2.1,-0.4],
+      head:[-0.34+0.12*half,-0.3],expr:[0.6,-0.4,1.35]}); // mendongak kagum ke patokan
+    actor(custB,3.7,2.35,-2.3,{y:0.09,seed:3,head:[-0.3,-0.25],
+      armL:[-2.0,0.45],expr:[0.65,-0.35,1.3]});
+    actor(buSari,0.9,-1.85,0.35,{seed:1,armL:[-2.0,0.55],armR:[-0.5,-0.3],
+      bob:Math.abs(Math.sin(t*3.0))*0.03,head:[-0.18,-0.4],expr:[1.35,-0.1,1.12]}); // bangga menunjuk tiang
+    actor(custD,4.95,2.25,-2.35,{y:0.09,armL:[-0.7,0.3],armR:[-0.7,-0.3],
+      head:[-0.25,0.2],expr:[0.9,0,1.15]});
+  }else if(t<12.68){ // ---- S14 menunjuk Senja + Bu Sari MEMBUAT KOPI (shooting proses)
+    shotCam(CAM.s14a,CAM.s14b,seg(t,9.28,12.68)); // tracking mengikuti proses di counter
+    const point=seg(t,9.28,9.75),walkIn=seg(t,9.95,10.75);
+    const grind=seg(t,10.15,10.85),brew=seg(t,10.95,11.6),milk=seg(t,11.65,12.15),hand=seg(t,12.15,12.6);
+    // pelanggan: menunjuk Kopi Senja + dompet terbuka, lalu jalan ke counter (jalur bebas meja)
+    const ax=lerp(0.35,1.2,walkIn),az=lerp(2.9,0.75,walkIn);
+    actor(custA,ax,az,lerp(2.55,3.14,seg(t,9.95,10.4)),{y:0.09,seed:2,
+      walk:seg(t,9.95,10.25)*(1-seg(t,10.45,10.8)),phase:t*4.6,swing:0.46,
+      armR:hand>0?[-1.25,-0.3]:[-1.85*point,-0.35],armL:[-1.05,0.4],
+      head:[0.08,-0.25*(1-walkIn)+0.2*Math.sin(t*2.0)*walkIn*(1-hand)],
+      expr:[lerp(0.7,1.35,hand),-0.05,1.12]}); // percaya diri -> senang menerima kopi
+    wallet.visible=true;wallet.position.set(ax-0.42,1.62,az-0.32);wallet.rotation.y=0.5;
+    wallet.rotation.x=-0.5*point;
+    // Bu Sari bergerak di belakang counter mengikuti tahap pembuatan
+    const bx=t<10.15?lerp(0.9,-0.2,seg(t,9.6,10.15)):t<10.95?lerp(-0.2,-1.3,seg(t,10.6,10.95))
+      :t<11.65?-1.3:lerp(-1.3,-0.15,seg(t,11.65,12.0));
+    const shake=(grind>0&&grind<1)?Math.sin(t*42)*0.02:0;
+    gr.position.x=-0.75+shake; // grinder bergetar saat menggiling (lokal counter)
+    actor(buSari,bx,-1.68,0.18,{seed:1,
+      armR:grind>0&&grind<1?[-1.45+Math.sin(t*16)*0.18,-0.3]:brew>0&&brew<1?[-1.3,-0.3]
+        :milk>0&&milk<1?[-1.55,-0.45]:hand>0?[-1.35,-0.3]:[-0.9,-0.3],
+      armL:milk>0&&milk<1?[-1.2,0.45]:[-0.55,0.35],
+      bob:Math.abs(Math.sin(t*4.2))*0.025,head:[0.16,-0.15],expr:[1.3,-0.08,1.1]});
+    // biji kopi jatuh ke hopper + bubuk mengalir saat menggiling
+    beanBits.forEach((b,i)=>{b.visible=grind>0&&grind<1;
+      const c=((t*1.7+i/12)%1);
+      b.position.set(-0.2+Math.sin(i*2.4)*0.13,2.95-c*0.62,-1.08+Math.cos(i*1.9)*0.1);
+      b.rotation.set(t*6+i,t*5,0);});
+    groundsStream.visible=grind>0&&grind<1;
+    groundsStream.scale.y=groundsStream.visible?0.7+0.3*Math.sin(t*30):1;
+    // cangkir berpindah tahap: giling -> espresso -> susu -> diserahkan
+    brewCup.visible=true;
+    const cupX=t<10.85?0.15:t<10.95?lerp(0.15,-1.3,seg(t,10.85,10.95))
+      :t<11.6?-1.3:t<11.75?lerp(-1.3,0.05,seg(t,11.6,11.75)):0.05;
+    const cupZ=t<11.6?-0.52:lerp(-0.52,-0.3,seg(t,11.6,11.75))+hand*0.62;
+    const cupY=1.24+hand*0.24+Math.sin(hand*Math.PI)*0.08;
+    brewCup.position.set(cupX,cupY,cupZ);brewCup.scale.setScalar(1.55);
+    coffeeSurf.scale.y=0.3+brew*0.9;coffeeSurf.position.y=0.1+brew*0.09;
+    latteHeart.scale.setScalar(Math.max(0.001,backOut(seg(t,12.0,12.35))));
+    espStreams.forEach(s=>{s.visible=brew>0&&brew<1;
+      s.scale.y=s.visible?Math.min(1,brew*4)*Math.min(1,(1-brew)*5+0.2):1;});
+    // pitcher susu menuang -> latte art sederhana
+    pitcher.visible=t>11.5;
+    const pour=milk>0&&milk<1;
+    pitcher.position.set(lerp(0.85,0.3,seg(t,11.5,11.75)),lerp(1.24,1.92,seg(t,11.5,11.75)),-0.38);
+    pitcher.scale.setScalar(1.45);pitcher.rotation.z=-0.95*seg(t,11.7,11.9)*(1-seg(t,12.05,12.2));
+    milkStream.visible=pour;
+    if(pour)setBeam(milkStream,[0.1,2.08,-0.36],[cupX,1.52,cupZ]);
+    // uap naik dari cangkir panas
+    brewSteam.forEach(sp=>{const i=sp.userData.i,c=((t*0.55+i*0.27)%1);
+      sp.visible=brew>0.25;
+      sp.position.set(cupX+Math.sin(t*2.2+i*1.8)*0.09,cupY+0.32+c*0.65,cupZ);
+      sp.scale.setScalar(0.32+c*0.5);sp.material.opacity=0.55*(1-c)*seg(t,11.1,11.6);});
+    greenGlow.material.opacity=0.22*(1-walkIn); // sorot Rp45.000 saat ditunjuk
+    actor(custC,-3.15,3.5,2.95,{y:-0.42,armL:[-1.1,0.25],armR:[-1.35,-0.25],
+      head:[0.05,0.3],expr:[1.0,0,1.05]}); // duduk minum di meja kiri
+    actor(custD,4.95,2.25,-2.35,{y:0.09,armL:[-0.7,0.3],armR:[-0.7,-0.3],
+      head:[0,0.25*Math.sin(t*1.6)],expr:[0.95,0,1.05]});
+  }else{ // ---- S15 umpan emas berayun menarik ke menu tengah + papan MENU UMPAN
+    shotCam(CAM.s15a,CAM.s15b,seg(t,12.68,15.74)); // drone orbit mengikuti arah pelanggan
+    const swing=Math.sin((t-12.68)*2.5);
+    const lureX=0.35+swing*0.85,lureY=2.88+Math.cos((t-12.68)*2.5)*0.14,lureZ=3.05;
+    lureG.visible=rodLine.visible=rod.visible=menuUmpanBoard.visible=true;
+    lureG.position.set(lureX,lureY,lureZ);
+    lureG.rotation.set(0,0.5+swing*0.35,swing*0.28);lureG.scale.setScalar(1.65);
+    setBeam(rod,[-1.15,1.85,2.45],[-0.35,4.05,2.6]); // joran Bu Sari
+    setBeam(rodLine,[-0.35,4.05,2.6],[lureX,lureY+0.3,lureZ]);
+    menuUmpanBoard.scale.setScalar(Math.max(0.001,backOut(seg(t,12.95,13.55))*0.95));
+    menuUmpanBoard.rotation.z=Math.sin(t*2.0)*0.03;
+    sparkles.forEach((sp,i)=>{sp.visible=true;const a=t*2.0+i*0.9;
+      sp.position.set(lureX+Math.cos(a)*0.65,lureY+Math.sin(t*3+i*1.7)*0.4,lureZ+Math.sin(a)*0.3);
+      sp.scale.setScalar(0.6+0.5*Math.abs(Math.sin(t*4+i)));});
+    goldCup.visible=true; // cangkir Sultan tetap berasap sekilas di etalase
+    actor(buSari,-1.3,2.35,0.85,{y:0.09,seed:1,armR:[-1.65,-0.4],armL:[-1.25,0.45],
+      bob:Math.abs(Math.sin(t*2.5))*0.03,head:[-0.2,0.3*swing],expr:[1.4,-0.1,1.15]}); // memegang joran umpan
+    // pelanggan tertarik ke menu tengah/counter, BUKAN ke papan Sultan
+    const a1=seg(t,12.9,14.2);
+    actor(custA,0.2,lerp(0.7,1.55,a1),lerp(3.14,2.6,seg(t,13.6,14.3)),{y:0.09,seed:2,
+      walk:seg(t,12.9,13.2)*(1-seg(t,13.9,14.25)),phase:t*4.4,swing:0.45,
+      armR:[-1.7,-0.35],head:[-0.3,0.4*swing],expr:[1.3,-0.05,1.2]}); // menunjuk menu tengah
+    cupProp.visible=true;cupProp.position.set(0.2,1.52,0.32);
+    const b1=seg(t,13.0,14.7);
+    actor(custB,lerp(4.6,1.75,b1),lerp(3.2,1.95,b1),lerp(-1.95,2.95,seg(t,14.1,14.8)),{y:0.09,seed:3,
+      walk:seg(t,13.0,13.35)*(1-seg(t,14.4,14.75)),phase:t*4.5,swing:0.46,
+      head:[-0.28,0.35*swing],expr:[1.15,0,1.15]});
+    const c1=seg(t,13.1,14.0),c2=seg(t,14.0,15.0);
+    const cx3=c2>0?lerp(-2.2,-0.95,c2):lerp(-4.4,-2.2,c1);
+    const cz3=c2>0?lerp(2.0,2.25,c2):lerp(3.4,2.0,c1);
+    actor(custC,cx3,cz3,c2>0?lerp(1.75,2.7,seg(t,14.5,15.1)):1.95,{y:0.09,seed:4,
+      walk:seg(t,13.1,13.45)*(1-seg(t,14.7,15.05)),phase:t*4.5+1.9,swing:0.46,
+      head:[-0.28,0.35*swing],expr:[1.1,0,1.15]});
+    actor(custD,4.95,2.25,-2.35,{y:0.09,armL:[-1.6+Math.sin(t*6)*0.25,0.4],armR:[-1.6-Math.sin(t*6)*0.25,-0.4],
+      head:[-0.2,0.3*swing],expr:[1.25,0,1.12]}); // bertepuk tangan di latar kanan
+    greenGlow.material.opacity=0.16+0.1*Math.sin(t*4.0);
   }
   renderer.render(scene,camera);
 }
 window.renderFrame=renderFrame;
-window.setShot=i=>renderFrame([1.6,4.2,9.2,13.2,16.6][i]);
+window.setShot=i=>renderFrame([1.3,4.4,7.5,10.7,14.0][i]);
 renderFrame(0);
 window.ready=true;
 
