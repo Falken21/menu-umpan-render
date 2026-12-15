@@ -276,6 +276,72 @@ const bar2=cyl(0.03,0.03,0.75,mat(0x2e7d6b,0.4,0.6),0.32,0.68,0,bike);bar2.rotat
 box(0.34,0.07,0.24,M.darkWood,-0.42,1.02,0,bike);
 box(0.42,0.3,0.34,M.oak,0.78,0.82,0,bike);
 
+
+// ---------- REVISI v2: bangunan + properti di sekitar warung ----------
+function shopSign(txt,bg,fg='#fff3d6'){
+ return textBoard(2.6,0.55,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);
+  x.strokeStyle=fg;x.lineWidth=8;x.strokeRect(12,12,w-24,h-24);
+  x.fillStyle=fg;x.font='900 86px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+4);});
+}
+function neighborShop(x,z,w,h,c,roofC,sign,signBg,ry=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ box(w,h,3.2,mat(c,0.95),0,h/2,0,g);
+ const r1=box(w*0.66,0.16,4.0,mat(roofC,0.9),-w*0.26,h+0.55,0,g);r1.rotation.z=0.6;
+ const r2=box(w*0.66,0.16,4.0,mat(roofC,0.9),w*0.26,h+0.55,0,g);r2.rotation.z=-0.6;
+ box(w*0.7,h*0.34,0.1,mat(0x3a2c1e,0.9),0,h*0.3,1.62,g); // etalase gelap
+ const winM=new THREE.MeshStandardMaterial({color:0xffca7a,emissive:0xff9d3c,emissiveIntensity:0.75,roughness:0.4});
+ box(w*0.62,h*0.26,0.12,winM,0,h*0.32,1.63,g);
+ for(let i=0;i<4;i++)box(0.07,h*0.26,0.14,mat(0x3a2c1e,0.9),-w*0.24+i*w*0.16,h*0.32,1.64,g);
+ box(w*0.2,h*0.2,0.1,winM,-w*0.28,h*0.78,1.62,g);box(w*0.2,h*0.2,0.1,winM,w*0.28,h*0.78,1.62,g);
+ // awning + barang dagangan depan toko
+ const aw=box(w*0.85,0.06,1.2,mat(0x2e7d6b,0.9),0,h*0.52,2.05,g);aw.rotation.x=0.38;
+ for(let i=0;i<5;i++){box(0.42,0.5,0.42,mat([0xc95f3d,0xf2b83b,0x7a5fb0,0x3f9e6b,0xd94f70][i],0.85),-w*0.32+i*w*0.16,0.25,2.15,g);}
+ const sg=shopSign(sign,signBg);sg.position.set(0,h*0.66,1.75);g.add(sg);
+ return g;
+}
+neighborShop(-7.5,-2.3,4.6,4.4,0xe4cfa5,0x8a4030,'TOKO KELONTONG','#7a4a1f',0.14);
+neighborShop(7.7,-2.5,4.8,4.9,0xd7e4ea,0x5d4a3a,'LAUNDRY','#1f5f7a',-0.14);
+neighborShop(-9.6,-6.4,5.2,5.6,0xe9d8b8,0x6e4a35,'WARUNG MAKAN','#8a3324',0.08);
+neighborShop(9.8,-6.8,5.0,5.2,0xdcc7a8,0x4a4a52,'BENGKEL','#333a44',-0.08);
+house(-3.4,-9.5,4.6,6.4,0xe8d3ae,0x9c4a32);house(3.8,-9.8,4.8,7.0,0xdfe6da,0x6e4a35);
+house(-14.5,-5.5,4.8,5.2,0xf0cfa8,0x8a4030);house(14.8,-5.8,4.8,5.6,0xcfe0e4,0x5d4a3a);
+// tiang listrik + kabel melintasi jalan
+const wireMat=new THREE.LineBasicMaterial({color:0x241f1c});
+[-8.5,8.5].forEach(x=>{
+ cyl(0.09,0.12,6.4,mat(0x5a4a3a,0.95),x,3.2,6.1);
+ box(1.7,0.1,0.1,mat(0x5a4a3a,0.95),x,6.05,6.1);
+});
+for(let i=0;i<3;i++){
+ const pts=[];for(let k=0;k<=24;k++){const t=k/24;
+  pts.push(new THREE.Vector3(-8.5+17*t,6.05-i*0.28-Math.sin(t*Math.PI)*0.85,6.1));}
+ scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),wireMat));
+}
+// lampu jalan menyala senja
+[-8.9,9.1].forEach(x=>{
+ cyl(0.06,0.08,4.4,M.steelD,x,2.2,5.55);
+ const arm=cyl(0.045,0.045,1.3,M.steelD,x+(x<0?0.55:-0.55),4.42,5.55);arm.rotation.z=Math.PI/2;
+ const bulb=sph(0.13,bulbM,x+(x<0?1.15:-1.15),4.32,5.55);bulb.castShadow=false;
+});
+// trotoar + bangku + tempat sampah + pagar tanaman
+const sidewalk=box(34,0.14,1.7,mat(0xa89a84,0.95),0,0.07,5.15);sidewalk.castShadow=false;
+for(let x=-15;x<=15;x+=2.5){const l=box(0.05,0.15,1.7,mat(0x8d7f6a,1),x,0.075,5.15);l.castShadow=false;}
+[-5.9,5.9].forEach(x=>{
+ box(1.9,0.09,0.5,M.oak,x,0.52,4.95);box(1.9,0.4,0.07,M.oak,x,0.86,4.72);
+ box(0.09,0.5,0.45,M.steelD,x-0.8,0.26,4.95);box(0.09,0.5,0.45,M.steelD,x+0.8,0.26,4.95);
+ cyl(0.3,0.25,0.72,mat(0x2e7d6b,0.8),x+(x<0?-1.5:1.5),0.36,5.0);
+});
+for(let x=-7;x<=7;x+=1.4){if(Math.abs(x)<4.6)continue;
+ box(0.08,0.75,0.08,M.darkWood,x,0.38,4.35);}
+box(4.5,0.07,0.07,M.darkWood,-6.8,0.72,4.35);box(4.5,0.07,0.07,M.darkWood,6.8,0.72,4.35);
+// gerobak jajanan kiri depan
+const gerobak=new THREE.Group();gerobak.position.set(-7.3,0,3.4);gerobak.rotation.y=0.35;scene.add(gerobak);
+box(1.9,0.95,0.95,M.oak,0,0.85,0,gerobak);box(1.7,0.55,0.8,M.glass,0,1.62,0,gerobak);
+const grf=box(2.2,0.08,1.3,mat(0xc95f3d,0.9),0,2.15,0,gerobak);grf.rotation.x=0.16;
+[[-0.7],[0.7]].forEach(([x])=>mesh(new THREE.TorusGeometry(0.3,0.07,10,24),M.black,x,0.32,0.5,gerobak));
+for(let i=0;i<6;i++)sph(0.13,mat([0xf2b83b,0xc95f3d,0x7a4a2b][i%3],0.7),-0.65+i*0.27,1.5,0.15,gerobak);
+plant(-6.1,0.9,0.9);plant(6.3,0.8,0.9);plant(-5.4,5.0,0.65);plant(5.5,5.05,0.65);
+tree(-11.5,2.5,1.05);tree(11.8,2.2,1.0);
+
 // steam sprites + dust
 function glowTexture(inner='rgba(255,255,255,0.85)'){
  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
@@ -367,7 +433,7 @@ function character(opt={}){
    for(let i=0;i<9;i++){const a=(i/8-0.5)*2.2;sph(0.16,mat(hair,0.95),Math.sin(a)*0.38,0.42-Math.abs(a)*0.08,Math.cos(a)*0.3-0.08,headG);}
   }
  }
- g.userData={armL,armR,legL,legR,headG,mouth,browL,browR,eyes};
+ g.userData={armL,armR,legL,legR,headG,mouth,browL,browR,eyes,torso,waist};
  g.traverse(o=>{if(o.isMesh&&o.material!==RIM)o.castShadow=true;});
  scene.add(g); return g;
 }
@@ -395,6 +461,57 @@ const tray=new THREE.Group();scene.add(tray);
 cyl(0.42,0.42,0.04,M.steel,0,0,0,tray,26);
 cyl(0.11,0.085,0.14,M.white,-0.16,0.09,0.08,tray);cyl(0.11,0.085,0.14,mat(0xc95f3d,0.6),0.18,0.09,-0.1,tray);
 
+
+// ---------- REVISI v2: pejalan kaki random sering lewat ----------
+const pedDefs=[
+ {shirt:0xd94f70,hairStyle:'bun',hair:0x2b2118,dir:1,z:6.05,speed:1.55,start:-5.2,carry:'bag'},
+ {shirt:0x2e7d6b,hairStyle:'flatcap',dir:-1,z:6.2,speed:1.35,start:1.2,carry:null},
+ {shirt:0xf2b83b,hairStyle:'cap',dir:1,z:10.9,speed:1.7,start:3.4,carry:'phone'},
+ {shirt:0x7a5fb0,hairStyle:'curly',hair:0x201612,dir:-1,z:6.0,speed:1.45,start:6.9,carry:'bag'},
+ {shirt:0xe86a4a,hairStyle:'cap',dir:1,z:6.15,speed:2.5,start:7.8,scale:0.66,carry:null}, // anak berlari
+ {shirt:0x3a7bd5,hairStyle:'hat',dir:-1,z:10.7,speed:1.3,start:9.6,carry:null},
+ {shirt:0x8a3324,hairStyle:'bun',hair:0x4a2c17,dir:1,z:6.1,speed:1.5,start:13.1,carry:'bag'},
+ {shirt:0x4a6b8a,hairStyle:'cap',dir:-1,z:6.25,speed:1.6,start:13.6,carry:'phone'},
+ {shirt:0x3f9e6b,hairStyle:'curly',hair:0x2b2118,dir:1,z:10.85,speed:1.45,start:15.2,carry:null},
+ {shirt:0xc95f3d,hairStyle:'flatcap',dir:-1,z:6.05,speed:1.4,start:16.4,carry:'bag'},
+];
+const peds=pedDefs.map((d,i)=>{
+ const c=character({shirt:d.shirt,hairStyle:d.hairStyle,hair:d.hair});
+ if(d.scale)c.scale.setScalar(d.scale);
+ let prop=null;
+ if(d.carry==='bag'){prop=new THREE.Group();scene.add(prop);
+   box(0.34,0.44,0.2,mat([0xf2b83b,0xd94f70,0x2e7d6b][i%3],0.85),0,0,0,prop);
+   box(0.3,0.08,0.22,mat(0xfff3d6,0.9),0,0.26,0,prop);}
+ if(d.carry==='phone'){prop=new THREE.Group();scene.add(prop);
+   box(0.16,0.3,0.04,M.black,0,0,0,prop);box(0.13,0.25,0.045,glowM,0,0,0.005,prop);}
+ return {...d,c,prop,seed:i*1.37};
+});
+const cupProp=new THREE.Group();scene.add(cupProp); // cangkir serah-terima Bu Sari->pembeli
+cyl(0.12,0.09,0.15,M.white,0,0,0,cupProp);cyl(0.105,0.105,0.03,M.bean,0,0.085,0,cupProp);
+function pedestrians(t){
+ const flash=t>=6.85; // flashback lebih sepi: pejalan kaki jarang
+ peds.forEach((d,i)=>{
+  const lt=t-d.start;
+  const span=26,dist=lt*d.speed*(flash?0.8:1);
+  const x=d.dir>0?-13+dist:13-dist;
+  const active=lt>0&&Math.abs(x)<13.5&&(!flash||i%3===0);
+  d.c.visible=active;if(d.prop)d.prop.visible=active;
+  if(!active)return;
+  const ry=d.dir>0?Math.PI/2:-Math.PI/2;
+  const ph=t*(d.scale?10.5:7.6)+d.seed*3;
+  const phone=d.carry==='phone';
+  actor(d.c,x,d.z+Math.sin(t*0.7+d.seed)*0.08,ry,{walk:1,phase:ph,seed:d.seed,
+    head:phone?[0.42,0]:[Math.sin(t*0.9+d.seed)*0.06,Math.sin(t*0.6+d.seed)*0.3],
+    armR:phone?[-1.25,-0.25]:undefined,armL:d.carry==='bag'?[-0.25,0.3]:undefined,
+    expr:[0.45+0.3*Math.sin(t*0.8+d.seed),0,1]});
+  if(d.prop){
+    const side=d.carry==='bag'?0.55:0.42;
+    d.prop.position.set(x+Math.cos(ry)*0.1, (d.carry==='bag'?0.95:1.62)*(d.scale||1), d.z+ (d.dir>0?side:-side)*0.55);
+    d.prop.rotation.y=ry;d.prop.rotation.z=Math.sin(ph)*0.12;
+  }
+ });
+}
+
 // ---------- ANIMASI BAGIAN 1 (kalimat 1-5, 0-17.86 dtk, 30fps) ----------
 // Ekspresi sesuai narasi (perintah Falken): berubah pada frasanya.
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -416,18 +533,38 @@ function expr(c,mouth,brow,eye=1){
   u.browL.position.y=0.24+(brow>0?0.03:0);u.browR.position.y=0.24+(brow>0?0.03:0);
   u.eyes.forEach(e=>e.scale.set(0.85*eye,1.25*eye,0.45));
 }
+const backOut=t=>{t=clamp(t);const c=1.35;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+const smoother=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10);};
 function actor(c,x,z,ry,o={}){
-  c.visible=true;c.position.set(x,o.y||0,z);c.rotation.y=ry;
-  const u=c.userData,walk=o.walk||0,ph=o.phase||0;
-  const sw=Math.sin(ph)*0.62*walk;
-  u.legL.rotation.x=sw+(o.legL||0);u.legR.rotation.x=-sw+(o.legR||0);
-  c.position.y=(o.y||0)+Math.abs(Math.cos(ph))*0.055*walk+(o.bob||0);
-  const aL=o.armL||[sw*0.8,0.14],aR=o.armR||[-sw*0.8,-0.14];
-  u.armL.rotation.set(aL[0],0,aL[1]);u.armR.rotation.set(aR[0],0,aR[1]);
-  const hd=o.head||[0,0];u.headG.rotation.set(hd[0],hd[1],hd[2]||0);
+  // Gerakan luwes (animation-principles): siklus jalan angkat-tapak, bob dua ketukan,
+  // ayunan lengan berlawanan fase + lag follow-through, goyang torso/kepala, napas idle.
+  c.visible=true;const u=c.userData,walk=o.walk||0,ph=o.phase||0,t=o.t!==undefined?o.t:(typeof NOW!=='undefined'?NOW:0);
+  const sw=Math.sin(ph),sw2=Math.sin(ph*2);
+  c.position.set(x,(o.y||0)+Math.abs(Math.cos(ph))*0.075*walk+Math.sin(t*1.9+(o.seed||0))*0.012*(1-walk)+(o.bob||0),z);
+  c.rotation.y=ry+Math.sin(ph)*0.045*walk;
+  c.rotation.z=Math.sin(ph)*0.035*walk;
+  // kaki: ayun + angkat saat melangkah maju (tidak meluncur, tidak menembus lantai)
+  u.legL.rotation.x=sw*0.66*walk+(o.legL||0);
+  u.legR.rotation.x=-sw*0.66*walk+(o.legR||0);
+  u.legL.position.y=1.02+Math.max(0,Math.cos(ph))*0.07*walk;
+  u.legR.position.y=1.02+Math.max(0,-Math.cos(ph))*0.07*walk;
+  // torso: goyang + napas
+  u.torso.rotation.z=Math.sin(ph)*0.05*walk;
+  u.torso.rotation.x=0.06*walk+Math.sin(t*1.9+(o.seed||0))*0.014*(1-walk)+(o.lean||0);
+  const br=1+Math.sin(t*1.9+(o.seed||0))*0.016*(1-walk*0.6);
+  u.torso.scale.set(1,br,0.85);
+  // lengan: berlawanan fase kaki, dengan lag (follow-through)
+  const lag=Math.sin(ph-0.65)*0.58*walk;
+  const aL=o.armL||[lag,0.16],aR=o.armR||[-lag,-0.16];
+  u.armL.rotation.set(aL[0],0,aL[1]+Math.sin(ph)*0.05*walk);
+  u.armR.rotation.set(aR[0],0,aR[1]-Math.sin(ph)*0.05*walk);
+  // kepala: bob tertinggal setengah ketukan + menoleh halus
+  const hd=o.head||[0,0];
+  u.headG.rotation.set(hd[0]+sw2*0.028*walk,hd[1]+Math.sin(ph-0.5)*0.04*walk,(hd[2]||0)+Math.sin(ph)*0.03*walk);
+  u.headG.position.y=2.42+Math.abs(Math.cos(ph-0.4))*0.03*walk;
   if(o.expr)expr(c,...o.expr);
 }
-function hideAll(){[buSari,custA,custB,custC,custD,custE].forEach(c=>c.visible=false);wallet.visible=false;tray.visible=false;}
+function hideAll(){[buSari,custA,custB,custC,custD,custE].forEach(c=>c.visible=false);wallet.visible=false;tray.visible=false;cupProp.visible=false;}
 function grade(flash){
   sun.intensity=flash?1.85:2.6;sun.color.set(flash?0xf2c49b:0xffb877);
   scene.fog.color.set(flash?0xe8b48c:0xf0b183);
@@ -456,20 +593,32 @@ const CAM={
  s4a:{c:[5.0,2.45,10.9],l:[-1.9,1.7,0.8],f:50},  s4b:{c:[4.4,2.3,10.0],l:[-1.7,1.75,0.85],f:49},
  s5a:{c:[-7.4,4.1,11.2],l:[0.1,1.15,-0.2],f:55},s5b:{c:[-9.4,5.4,13.6],l:[0.5,1.1,-0.3],f:56},
 };
-function shotCam(a,b,t){camLerp(a.c,b.c,a.l,b.l,ease(t),a.f,b.f);}
+function shotCam(a,b,t){
+  const k=smoother(t);
+  camLerp(a.c,b.c,a.l,b.l,k,a.f,b.f);
+  // busur lateral halus + drift mikro berbobot (kamera hidup, tidak tersendat)
+  const arc=Math.sin(k*Math.PI)*0.28;
+  camera.position.x+=arc*0.35;camera.position.y+=Math.sin(k*Math.PI)*0.22+Math.sin(NOW*0.9)*0.035;
+  camera.position.z+=Math.cos(NOW*0.7)*0.04;
+  camera.lookAt(V3(a.l).lerp(V3(b.l),k));
+}
 
+let NOW=0;
 function renderFrame(t){
-  hideAll();ambience(t);
+  NOW=t;hideAll();ambience(t);pedestrians(t);
   if(t<3.15){ // ---- S1 hook: papan Sultan, Bu Sari bangga, pembeli penasaran->heran
     grade(false);shotCam(CAM.s1a,CAM.s1b,t/3.15);
     const point=seg(t,0.25,0.8);
-    actor(buSari,-1.15,0.35,0.55,{armR:[lerp(-0.3,-2.35,point),-0.45],armL:[-0.4,0.35],
-      head:[0,lerp(0.25,-0.1,point)],expr:[lerp(0.9,1.25,point),-0.08,1.05]});
+    actor(buSari,-1.15,0.35,0.55,{armR:[lerp(-0.3,-2.35,backOut(point)),-0.45],armL:[-0.4,0.35],
+      head:[Math.sin(Math.max(0,t-2.2)*5)*0.07*seg(t,2.2,2.5),lerp(0.25,-0.35,point)],seed:1,
+      expr:[lerp(0.9,1.25,point),-0.08,1.05]});
     const wx=lerp(3.9,2.65,seg(t,0,3.15));
     const heran=seg(t,1.55,2.1); // "hampir tidak pernah dibeli"
-    actor(custA,wx,3.15,1.3,{walk:1-heran*0.85,phase:t*7.2,head:[0,lerp(0,-0.55,heran)],
+    actor(custA,wx,3.15,lerp(1.3,0.85,heran),{walk:seg(t,0,0.5)*(1-heran*0.9),phase:t*7.2,seed:2,
+      head:[0,lerp(-0.5,0.35,seg(t,1.2,1.9))], // menatap papan -> menoleh ke Bu Sari
+      armR:[-1.15*seg(t,1.7,2.15),-0.3], // ikut menunjuk papan, heran
       expr:[lerp(0.55,0.15,heran),lerp(0,-0.4,heran),lerp(1,1.3,heran)]});
-    actor(custB,lerp(4.7,3.5,seg(t,0,3.15)),3.95,1.5,{walk:1,phase:t*7.2+2.1,
+    actor(custB,lerp(4.7,3.5,seg(t,0,3.15)),3.95,1.5,{walk:seg(t,0,0.5),phase:t*7.2+2.1,seed:3,
       head:[0,-0.3*heran],expr:[lerp(0.7,0.3,heran),-0.2*heran,1+0.2*heran]});
     actor(custD,0.55,5.0,2.6,{y:-0.42,armL:[-1.15,0.25],armR:[-1.15,-0.25],expr:[0.9,0,1.05]});
   }else if(t<3.32){ // whip-pan 1->2 searah jalan pembeli
@@ -481,18 +630,26 @@ function renderFrame(t){
   }else if(t<6.85){ // ---- S2 ramai: semua senang, arus masuk, nampan, duduk
     grade(false);const lt=(t-3.32)/3.53;shotCam(CAM.s2a,CAM.s2b,lt);
     const wave=Math.sin(t*6)*0.35;
-    actor(buSari,2.05,1.15,-0.65,{armR:[-2.5+wave,-0.5],armL:[-0.9,0.4],bob:Math.abs(Math.sin(t*3.4))*0.04,
-      head:[0,Math.sin(t*1.4)*0.22],expr:[1.35,-0.1,1.12]});
-    actor(custA,lerp(2.9,1.95,seg(t,3.32,5.2)),0.85,3.0,{walk:t<5.2?1:0,phase:t*7.4,
-      armR:t<5.2?undefined:[-0.85,-0.3],expr:[1.15,-0.05,1.1]});
-    actor(custB,lerp(4.1,2.95,seg(t,3.5,5.6)),1.05,2.9,{walk:t<5.6?1:0,phase:t*7.4+1.7,
+    const hand=seg(t,4.9,5.55),nod=Math.sin(Math.max(0,t-5.55)*6)*0.09*seg(t,5.55,5.8)*(1-seg(t,6.2,6.6));
+    actor(buSari,2.95,0.35,-0.55,{armR:hand>0?[-1.35,-0.35]:[-2.5+wave,-0.5],armL:[-0.9,0.4],
+      bob:Math.abs(Math.sin(t*3.4))*0.04,seed:1,
+      head:[nod,lerp(Math.sin(t*1.4)*0.22,-0.15,hand)],expr:[1.35,-0.1,1.12]});
+    actor(custA,lerp(3.6,2.25,seg(t,3.32,5.0)),lerp(2.6,1.75,seg(t,3.32,5.0)),2.65,
+      {walk:seg(t,3.32,3.8)*(1-seg(t,4.55,5.05)),phase:t*7.4,seed:2,
+      armR:[-1.3*seg(t,4.8,5.3),-0.3],armL:[-0.7*seg(t,5.4,5.9),0.35],
+      head:[nod,0.1],expr:[1.15,-0.05,1.1]});
+    cupProp.visible=t>4.55; // serah-terima cangkir Bu Sari -> pembeli biru
+    cupProp.position.set(lerp(2.62,2.42,ease(hand)),1.62+Math.sin(hand*Math.PI)*0.07,lerp(0.95,1.32,ease(hand)));
+    actor(custB,lerp(4.6,3.35,seg(t,3.5,5.6)),lerp(2.9,2.15,seg(t,3.5,5.6)),2.5,
+      {walk:seg(t,3.5,4.0)*(1-seg(t,5.15,5.65)),phase:t*7.4+1.7,seed:3,
+      armR:[-2.3*seg(t,5.7,6.15)+Math.sin(t*6.5)*0.3*seg(t,5.9,6.2),-0.45], // melambai, dibalas Bu Sari
       head:[0,0.25],expr:[1.2,-0.05,1.12]});
     actor(custC,-3.15,3.5,2.95,{y:-0.42,armL:[-1.1,0.25],armR:[-1.15,-0.25],
       head:[Math.sin(t*1.8)*0.08,0.15],expr:[1.1,0,1.05]});
     actor(custD,2.9,3.35,-2.8,{y:-0.42,armL:[-1.1,0.25],armR:[-0.6,-0.3],
       head:[0,-0.2],expr:[1.05,0,1.05]});
     const ex=lerp(-2.6,-0.9,seg(t,3.32,6.4)),ez=lerp(2.6,1.7,seg(t,3.32,6.4));
-    actor(custE,ex,ez,0.85,{walk:0.85,phase:t*7.0,armL:[-1.35,0.55],armR:[-0.35,-0.2],
+    actor(custE,ex,ez,0.85,{walk:0.85*seg(t,3.32,3.9),phase:t*7.0,seed:5,armL:[-1.35,0.55],armR:[-0.35,-0.2],
       expr:[1.2,-0.05,1.1]});
     tray.visible=true;tray.position.set(ex-0.55,1.66+Math.abs(Math.cos(t*7))*0.03,ez+0.28);tray.rotation.y=0.85;
   }else if(t<10.8){ // ---- S3 flashback sepi: Bu Sari murung, meja kosong (potong keras 2->3)
@@ -508,7 +665,7 @@ function renderFrame(t){
     grade(true);const lt=(t-10.96)/3.74;shotCam(CAM.s4a,CAM.s4b,Math.min(lt*1.6,1)); // melambat menahan papan
     const read=seg(t,11.0,11.8),ragu=seg(t,12.55,13.25),tutup=seg(t,13.5,14.2);
     actor(custA,lerp(1.7,1.0,seg(t,10.96,11.7)),3.0,-2.25,
-      {walk:t<11.7?0.8:0,phase:t*7.0,
+      {walk:0.85*seg(t,10.96,11.25)*(1-seg(t,11.35,11.75)),phase:t*7.0,seed:2,
        armL:[-1.05,0.35],
        armR:ragu>0&&tutup<1?[-2.75,-0.55]:[-1.05,-0.35], // garuk kepala saat ragu
        head:[lerp(0,-0.14,read)+0.1*tutup,lerp(0,0.22,read),0.12*ragu*(1-tutup)],
@@ -517,8 +674,8 @@ function renderFrame(t){
     wallet.position.set(lerp(1.15,0.55,seg(t,10.96,11.7)),1.48,3.35);
     wallet.rotation.set(-0.35,-0.6,0.15+0.5*tutup);wallet.scale.setScalar(1.75);
     const harap=seg(t,11.2,12.2),kecewa=seg(t,13.4,14.3);
-    actor(buSari,-2.35,-0.55,0.7,{armL:[-0.5,0.3],armR:[-0.5,-0.3],
-      head:[lerp(0.02,0.26,kecewa),lerp(-0.1,0.15,kecewa)],
+    actor(buSari,-2.35,-0.55,0.7,{armL:[-0.5-0.55*harap*(1-kecewa),0.3],armR:[-0.5-0.55*harap*(1-kecewa),-0.3],seed:1,
+      head:[lerp(0.02,0.26,kecewa)+Math.sin(Math.max(0,t-11.6)*5.5)*0.07*harap*(1-kecewa),lerp(-0.35,0.15,kecewa)],
       expr:[lerp(0.95,-0.8,kecewa),lerp(-0.05,0.45,kecewa),lerp(1.12,0.9,kecewa)]});
   }else{ // ---- S5 pembeli pergi kecewa, Bu Sari melambai lemah (match-movement mundur)
     grade(true);const lt=(t-14.7)/3.16;shotCam(CAM.s5a,CAM.s5b,lt);
@@ -526,9 +683,12 @@ function renderFrame(t){
     actor(buSari,1.75,1.65,-0.55,{armR:[-2.45+wave,-0.42],armL:[-0.2,0.3],
       head:[0.22,0.3],expr:[-0.85,0.45,0.9]});
     actor(custA,lerp(-1.2,-3.6,seg(t,14.7,17.86)),lerp(3.6,4.6,seg(t,14.7,17.86)),0.9,
-      {walk:1,phase:t*7.3,head:[0.24,0],expr:[-0.55,0.35,0.92]});
+      {walk:seg(t,14.7,15.15),phase:t*7.3,seed:2,head:[0.24,-0.3*seg(t,15.2,15.8)],expr:[-0.55,0.35,0.92]});
+    const waveBack=seg(t,15.4,15.9)*(1-seg(t,16.6,17.2));
     actor(custB,lerp(-1.5,-3.9,seg(t,14.85,17.86)),lerp(5.0,6.3,seg(t,14.85,17.86)),1.0,
-      {walk:1,phase:t*7.3+2.4,head:[0.26,0],expr:[-0.6,0.38,0.92]});
+      {walk:seg(t,14.85,15.3),phase:t*7.3+2.4,seed:3,
+       armR:waveBack>0?[-2.4+Math.sin(t*5)*0.3,-0.45]:undefined, // membalas lambaian Bu Sari
+       head:[0.26*(1-waveBack),-0.65*waveBack],expr:[-0.6+0.35*waveBack,0.38,0.92]});
   }
   renderer.render(scene,camera);
 }
