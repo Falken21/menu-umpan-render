@@ -362,7 +362,7 @@ const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({map:glowTexture('r
 scene.add(dust);
 
 // ---------- stickman characters (model kanon seperti foto referensi Falken) ----------
-// Kepala bola putih besar + rim biru tipis, wajah alis/mata titik/mulut garis,
+// Kepala bola putih besar tanpa border, wajah alis/mata titik/mulut garis,
 // torso kapsul satu warna, lengan stik tipis gelap, tangan bola krem,
 // pinggang blok silinder, kaki silinder panjang.
 const RIM=new THREE.MeshBasicMaterial({color:0x2b3a8f,side:THREE.BackSide});
@@ -383,8 +383,8 @@ function character(opt={}){
  });
  // pinggang/celana blok silinder
  const waist=cyl(0.4,0.42,0.44,mat(pants,0.9),0,1.18,0,g,24); waist.scale.z=0.85;
- // torso kapsul membulat satu warna + rim biru
- const torso=rimmed(new THREE.CapsuleGeometry(0.37,0.46,6,20),mat(shirt,0.8),0,1.62,0,g);
+ // torso kapsul membulat satu warna
+ const torso=mesh(new THREE.CapsuleGeometry(0.37,0.46,6,20),mat(shirt,0.8),0,1.62,0,g);
  torso.scale.z=0.85;
  if(apron){
   const ap=box(0.58,0.72,0.06,mat(apron,0.9),0,1.52,0.32,g);ap.rotation.x=0.04;
@@ -400,14 +400,14 @@ function character(opt={}){
   cyl(0.045,0.04,0.72,darkArm,0,-0.34,0,a);
   sph(0.095,creamHand,0,-0.75,0,a);
  });
- // kepala bola putih besar + rim biru
+ // kepala bola putih besar
  const headG=new THREE.Group();headG.position.set(0,2.42,0);g.add(headG);
  cyl(0.11,0.13,0.22,white,0,-0.32,0,headG); // leher pendek
  if(hijab){
   const hj=sph(0.57,mat(hijab,0.9),0,0.04,-0.14,headG);hj.scale.set(1,1.1,1);
   const drape=mesh(new THREE.ConeGeometry(0.55,0.8,22),mat(hijab,0.9),0,-0.55,-0.1,headG);drape.scale.z=0.82;
  }
- rimmed(new THREE.SphereGeometry(0.5,28,22),white,0,0,0.02,headG,1.04);
+ mesh(new THREE.SphereGeometry(0.5,28,22),white,0,0,0.02,headG);
  // wajah sederhana seperti foto: alis pendek, mata titik oval, mulut garis kecil
  const eyeM=mat(0x17150f,0.35);
  const eyes=[];[-0.17,0.17].forEach(x=>{const e=sph(0.052,eyeM,x,0.03,0.5,headG);e.scale.set(0.85,1.25,0.45);e.castShadow=false;eyes.push(e);});
@@ -464,16 +464,16 @@ cyl(0.11,0.085,0.14,M.white,-0.16,0.09,0.08,tray);cyl(0.11,0.085,0.14,mat(0xc95f
 
 // ---------- REVISI v2: pejalan kaki random sering lewat ----------
 const pedDefs=[
- {shirt:0xd94f70,hairStyle:'bun',hair:0x2b2118,dir:1,z:6.05,speed:1.55,start:-5.2,carry:'bag'},
- {shirt:0x2e7d6b,hairStyle:'flatcap',dir:-1,z:6.2,speed:1.35,start:1.2,carry:null},
+ {shirt:0xd94f70,hairStyle:'bun',hair:0x2b2118,dir:1,z:5.05,speed:1.55,start:-3.4,carry:'bag'},
+ {shirt:0x2e7d6b,hairStyle:'flatcap',dir:-1,z:5.45,speed:1.35,start:1.2,carry:null},
  {shirt:0xf2b83b,hairStyle:'cap',dir:1,z:10.9,speed:1.7,start:3.4,carry:'phone'},
- {shirt:0x7a5fb0,hairStyle:'curly',hair:0x201612,dir:-1,z:6.0,speed:1.45,start:6.9,carry:'bag'},
- {shirt:0xe86a4a,hairStyle:'cap',dir:1,z:6.15,speed:2.5,start:7.8,scale:0.66,carry:null}, // anak berlari
+ {shirt:0x7a5fb0,hairStyle:'curly',hair:0x201612,dir:-1,z:5.0,speed:1.45,start:6.9,carry:'bag'},
+ {shirt:0xe86a4a,hairStyle:'cap',dir:1,z:5.5,speed:2.5,start:7.8,scale:0.66,carry:null}, // anak berlari
  {shirt:0x3a7bd5,hairStyle:'hat',dir:-1,z:10.7,speed:1.3,start:9.6,carry:null},
- {shirt:0x8a3324,hairStyle:'bun',hair:0x4a2c17,dir:1,z:6.1,speed:1.5,start:13.1,carry:'bag'},
- {shirt:0x4a6b8a,hairStyle:'cap',dir:-1,z:6.25,speed:1.6,start:13.6,carry:'phone'},
+ {shirt:0x8a3324,hairStyle:'bun',hair:0x4a2c17,dir:1,z:5.1,speed:1.5,start:13.1,carry:'bag'},
+ {shirt:0x4a6b8a,hairStyle:'cap',dir:-1,z:5.55,speed:1.6,start:13.6,carry:'phone'},
  {shirt:0x3f9e6b,hairStyle:'curly',hair:0x2b2118,dir:1,z:10.85,speed:1.45,start:15.2,carry:null},
- {shirt:0xc95f3d,hairStyle:'flatcap',dir:-1,z:6.05,speed:1.4,start:16.4,carry:'bag'},
+ {shirt:0xc95f3d,hairStyle:'flatcap',dir:-1,z:5.15,speed:1.4,start:16.4,carry:'bag'},
 ];
 const peds=pedDefs.map((d,i)=>{
  const c=character({shirt:d.shirt,hairStyle:d.hairStyle,hair:d.hair});
@@ -500,7 +500,7 @@ function pedestrians(t){
   const ry=d.dir>0?Math.PI/2:-Math.PI/2;
   const ph=t*(d.scale?10.5:7.6)+d.seed*3;
   const phone=d.carry==='phone';
-  actor(d.c,x,d.z+Math.sin(t*0.7+d.seed)*0.08,ry,{walk:1,phase:ph,seed:d.seed,
+  actor(d.c,x,d.z+Math.sin(t*0.7+d.seed)*0.06,ry,{walk:1,phase:ph,seed:d.seed,y:(d.z>8?0.06:0.14)*(d.scale||1),
     head:phone?[0.42,0]:[Math.sin(t*0.9+d.seed)*0.06,Math.sin(t*0.6+d.seed)*0.3],
     armR:phone?[-1.25,-0.25]:undefined,armL:d.carry==='bag'?[-0.25,0.3]:undefined,
     expr:[0.45+0.3*Math.sin(t*0.8+d.seed),0,1]});
@@ -540,12 +540,12 @@ function actor(c,x,z,ry,o={}){
   // ayunan lengan berlawanan fase + lag follow-through, goyang torso/kepala, napas idle.
   c.visible=true;const u=c.userData,walk=o.walk||0,ph=o.phase||0,t=o.t!==undefined?o.t:(typeof NOW!=='undefined'?NOW:0);
   const sw=Math.sin(ph),sw2=Math.sin(ph*2);
-  c.position.set(x,(o.y||0)+Math.abs(Math.cos(ph))*0.075*walk+Math.sin(t*1.9+(o.seed||0))*0.012*(1-walk)+(o.bob||0),z);
+  c.position.set(x,(o.y||0)+0.03+Math.abs(Math.cos(ph))*0.055*walk+Math.sin(t*1.9+(o.seed||0))*0.012*(1-walk)+(o.bob||0),z);
   c.rotation.y=ry+Math.sin(ph)*0.045*walk;
   c.rotation.z=Math.sin(ph)*0.035*walk;
   // kaki: ayun + angkat saat melangkah maju (tidak meluncur, tidak menembus lantai)
-  u.legL.rotation.x=sw*0.66*walk+(o.legL||0);
-  u.legR.rotation.x=-sw*0.66*walk+(o.legR||0);
+  u.legL.rotation.x=sw*(o.swing||0.66)*walk+(o.legL||0);
+  u.legR.rotation.x=-sw*(o.swing||0.66)*walk+(o.legR||0);
   u.legL.position.y=1.02+Math.max(0,Math.cos(ph))*0.07*walk;
   u.legR.position.y=1.02+Math.max(0,-Math.cos(ph))*0.07*walk;
   // torso: goyang + napas
@@ -554,7 +554,7 @@ function actor(c,x,z,ry,o={}){
   const br=1+Math.sin(t*1.9+(o.seed||0))*0.016*(1-walk*0.6);
   u.torso.scale.set(1,br,0.85);
   // lengan: berlawanan fase kaki, dengan lag (follow-through)
-  const lag=Math.sin(ph-0.65)*0.58*walk;
+  const lag=Math.sin(ph-0.65)*(o.swing||0.66)*0.88*walk;
   const aL=o.armL||[lag,0.16],aR=o.armR||[-lag,-0.16];
   u.armL.rotation.set(aL[0],0,aL[1]+Math.sin(ph)*0.05*walk);
   u.armR.rotation.set(aR[0],0,aR[1]-Math.sin(ph)*0.05*walk);
@@ -590,7 +590,7 @@ const CAM={
  s1a:{c:[8.6,5.8,13.6],l:[-1.6,1.6,-0.2],f:54}, s1b:{c:[6.9,4.7,11.4],l:[-2.2,1.75,0.5],f:52},
  s2a:{c:[-9.4,2.3,9.2],l:[0.2,1.35,-0.6],f:55}, s2b:{c:[-7.6,3.6,8.2],l:[0.7,1.45,-0.7],f:54},
  s3a:{c:[7.6,3.9,9.4],l:[-1.3,1.3,-0.2],f:52},  s3b:{c:[5.6,3.1,8.6],l:[-2.1,1.55,0.4],f:51},
- s4a:{c:[5.0,2.45,10.9],l:[-1.9,1.7,0.8],f:50},  s4b:{c:[4.4,2.3,10.0],l:[-1.7,1.75,0.85],f:49},
+ s4a:{c:[5.0,2.45,10.9],l:[-1.9,1.7,0.8],f:50},  s4b:{c:[4.7,2.35,10.7],l:[-1.7,1.75,0.85],f:49},
  s5a:{c:[-7.4,4.1,11.2],l:[0.1,1.15,-0.2],f:55},s5b:{c:[-9.4,5.4,13.6],l:[0.5,1.1,-0.3],f:56},
 };
 function shotCam(a,b,t){
@@ -614,19 +614,19 @@ function renderFrame(t){
       expr:[lerp(0.9,1.25,point),-0.08,1.05]});
     const wx=lerp(3.9,2.65,seg(t,0,3.15));
     const heran=seg(t,1.55,2.1); // "hampir tidak pernah dibeli"
-    actor(custA,wx,3.15,lerp(1.3,0.85,heran),{walk:seg(t,0,0.5)*(1-heran*0.9),phase:t*7.2,seed:2,
+    actor(custA,wx,3.15,lerp(-1.57,-2.2,heran),{walk:seg(t,0,0.5)*(1-heran*0.9),phase:t*4.1,swing:0.45,y:0.09,seed:2,
       head:[0,lerp(-0.5,0.35,seg(t,1.2,1.9))], // menatap papan -> menoleh ke Bu Sari
       armR:[-1.15*seg(t,1.7,2.15),-0.3], // ikut menunjuk papan, heran
       expr:[lerp(0.55,0.15,heran),lerp(0,-0.4,heran),lerp(1,1.3,heran)]});
-    actor(custB,lerp(4.7,3.5,seg(t,0,3.15)),3.95,1.5,{walk:seg(t,0,0.5),phase:t*7.2+2.1,seed:3,
+    actor(custB,lerp(4.7,3.6,seg(t,0,3.15)),4.55,-1.57,{walk:seg(t,0,0.5),phase:t*4.1+2.1,swing:0.45,y:0.09,seed:3,
       head:[0,-0.3*heran],expr:[lerp(0.7,0.3,heran),-0.2*heran,1+0.2*heran]});
     actor(custD,0.55,5.0,2.6,{y:-0.42,armL:[-1.15,0.25],armR:[-1.15,-0.25],expr:[0.9,0,1.05]});
   }else if(t<3.32){ // whip-pan 1->2 searah jalan pembeli
     grade(false);const k=(t-3.15)/0.17;
     camLerp(CAM.s1b.c,CAM.s2a.c,CAM.s1b.l,CAM.s2a.l,k*k,CAM.s1b.f,CAM.s2a.f);
     actor(buSari,-1.15,0.35,0.55,{armR:[-2.35,-0.45],expr:[1.25,-0.08,1.05]});
-    actor(custA,2.65,3.15,1.3,{walk:0.4,phase:t*7.2,expr:[0.4,-0.2,1.15]});
-    actor(custB,3.85,3.95,1.5,{walk:1,phase:t*7.2+2.1,expr:[0.6,0,1.1]});
+    actor(custA,2.65,3.15,-2.2,{walk:0.2,phase:t*4.1,swing:0.45,y:0.09,expr:[0.4,-0.2,1.15]});
+    actor(custB,3.6,4.55,-1.57,{walk:1,phase:t*4.1+2.1,swing:0.45,y:0.09,expr:[0.6,0,1.1]});
   }else if(t<6.85){ // ---- S2 ramai: semua senang, arus masuk, nampan, duduk
     grade(false);const lt=(t-3.32)/3.53;shotCam(CAM.s2a,CAM.s2b,lt);
     const wave=Math.sin(t*6)*0.35;
@@ -634,24 +634,24 @@ function renderFrame(t){
     actor(buSari,2.95,0.35,-0.55,{armR:hand>0?[-1.35,-0.35]:[-2.5+wave,-0.5],armL:[-0.9,0.4],
       bob:Math.abs(Math.sin(t*3.4))*0.04,seed:1,
       head:[nod,lerp(Math.sin(t*1.4)*0.22,-0.15,hand)],expr:[1.35,-0.1,1.12]});
-    actor(custA,lerp(3.6,2.25,seg(t,3.32,5.0)),lerp(2.6,1.75,seg(t,3.32,5.0)),2.65,
-      {walk:seg(t,3.32,3.8)*(1-seg(t,4.55,5.05)),phase:t*7.4,seed:2,
+    actor(custA,lerp(3.6,2.25,seg(t,3.32,5.0)),lerp(2.6,1.75,seg(t,3.32,5.0)),lerp(-2.13,-3.6,seg(t,4.55,5.15)),
+      {walk:seg(t,3.32,3.8)*(1-seg(t,4.55,5.05)),phase:t*4.3,swing:0.46,y:0.09,seed:2,
       armR:[-1.3*seg(t,4.8,5.3),-0.3],armL:[-0.7*seg(t,5.4,5.9),0.35],
       head:[nod,0.1],expr:[1.15,-0.05,1.1]});
     cupProp.visible=t>4.55; // serah-terima cangkir Bu Sari -> pembeli biru
     cupProp.position.set(lerp(2.62,2.42,ease(hand)),1.62+Math.sin(hand*Math.PI)*0.07,lerp(0.95,1.32,ease(hand)));
-    actor(custB,lerp(4.6,3.35,seg(t,3.5,5.6)),lerp(2.9,2.15,seg(t,3.5,5.6)),2.5,
-      {walk:seg(t,3.5,4.0)*(1-seg(t,5.15,5.65)),phase:t*7.4+1.7,seed:3,
+    actor(custB,lerp(4.7,3.5,seg(t,3.5,5.6)),lerp(3.6,2.3,seg(t,3.5,5.6)),lerp(-2.05,-2.92,seg(t,5.15,5.75)),
+      {walk:seg(t,3.5,4.0)*(1-seg(t,5.15,5.65)),phase:t*4.3+1.7,swing:0.46,y:0.09,seed:3,
       armR:[-2.3*seg(t,5.7,6.15)+Math.sin(t*6.5)*0.3*seg(t,5.9,6.2),-0.45], // melambai, dibalas Bu Sari
       head:[0,0.25],expr:[1.2,-0.05,1.12]});
     actor(custC,-3.15,3.5,2.95,{y:-0.42,armL:[-1.1,0.25],armR:[-1.15,-0.25],
       head:[Math.sin(t*1.8)*0.08,0.15],expr:[1.1,0,1.05]});
     actor(custD,2.9,3.35,-2.8,{y:-0.42,armL:[-1.1,0.25],armR:[-0.6,-0.3],
       head:[0,-0.2],expr:[1.05,0,1.05]});
-    const ex=lerp(-2.6,-0.9,seg(t,3.32,6.4)),ez=lerp(2.6,1.7,seg(t,3.32,6.4));
-    actor(custE,ex,ez,0.85,{walk:0.85*seg(t,3.32,3.9),phase:t*7.0,seed:5,armL:[-1.35,0.55],armR:[-0.35,-0.2],
+    const ex=lerp(-1.9,-0.9,seg(t,3.32,6.4)),ez=lerp(3.1,1.9,seg(t,3.32,6.4));
+    actor(custE,ex,ez,2.36,{walk:0.85*seg(t,3.32,3.9)*(1-seg(t,5.9,6.4)),phase:t*4.0,swing:0.44,y:0.09,seed:5,armL:[-1.35,0.55],armR:[-0.35,-0.2],
       expr:[1.2,-0.05,1.1]});
-    tray.visible=true;tray.position.set(ex-0.55,1.66+Math.abs(Math.cos(t*7))*0.03,ez+0.28);tray.rotation.y=0.85;
+    tray.visible=true;tray.position.set(ex+0.44,1.66+Math.abs(Math.cos(t*4))*0.03,ez-0.44);tray.rotation.y=2.36;
   }else if(t<10.8){ // ---- S3 flashback sepi: Bu Sari murung, meja kosong (potong keras 2->3)
     grade(true);const lt=(t-6.85)/3.95;shotCam(CAM.s3a,CAM.s3b,lt);
     const sigh=seg(t,7.6,8.6);
@@ -664,8 +664,8 @@ function renderFrame(t){
   }else if(t<14.7){ // ---- S4 pembeli ragu "mahal juga ya", garuk kepala, tutup dompet
     grade(true);const lt=(t-10.96)/3.74;shotCam(CAM.s4a,CAM.s4b,Math.min(lt*1.6,1)); // melambat menahan papan
     const read=seg(t,11.0,11.8),ragu=seg(t,12.55,13.25),tutup=seg(t,13.5,14.2);
-    actor(custA,lerp(1.7,1.0,seg(t,10.96,11.7)),3.0,-2.25,
-      {walk:0.85*seg(t,10.96,11.25)*(1-seg(t,11.35,11.75)),phase:t*7.0,seed:2,
+    actor(custA,lerp(1.7,1.0,seg(t,10.96,11.7)),3.0,lerp(-1.57,-2.39,seg(t,11.35,11.95)),
+      {walk:0.85*seg(t,10.96,11.25)*(1-seg(t,11.35,11.75)),phase:t*4.4,swing:0.46,y:0.09,seed:2,
        armL:[-1.05,0.35],
        armR:ragu>0&&tutup<1?[-2.75,-0.55]:[-1.05,-0.35], // garuk kepala saat ragu
        head:[lerp(0,-0.14,read)+0.1*tutup,lerp(0,0.22,read),0.12*ragu*(1-tutup)],
@@ -682,11 +682,11 @@ function renderFrame(t){
     const wave=Math.sin(t*4.2)*0.22*(1-lt*0.6);
     actor(buSari,1.75,1.65,-0.55,{armR:[-2.45+wave,-0.42],armL:[-0.2,0.3],
       head:[0.22,0.3],expr:[-0.85,0.45,0.9]});
-    actor(custA,lerp(-1.2,-3.6,seg(t,14.7,17.86)),lerp(3.6,4.6,seg(t,14.7,17.86)),0.9,
-      {walk:seg(t,14.7,15.15),phase:t*7.3,seed:2,head:[0.24,-0.3*seg(t,15.2,15.8)],expr:[-0.55,0.35,0.92]});
+    actor(custA,lerp(-0.9,-3.6,seg(t,14.7,17.86)),lerp(3.9,5.0,seg(t,14.7,17.86)),-1.18,
+      {walk:seg(t,14.7,15.15),phase:t*4.6,swing:0.5,y:0.09,seed:2,head:[0.24,-0.3*seg(t,15.2,15.8)],expr:[-0.55,0.35,0.92]});
     const waveBack=seg(t,15.4,15.9)*(1-seg(t,16.6,17.2));
-    actor(custB,lerp(-1.5,-3.9,seg(t,14.85,17.86)),lerp(5.0,6.3,seg(t,14.85,17.86)),1.0,
-      {walk:seg(t,14.85,15.3),phase:t*7.3+2.4,seed:3,
+    actor(custB,lerp(-1.5,-4.2,seg(t,14.85,17.86)),lerp(4.7,5.6,seg(t,14.85,17.86)),-1.25,
+      {walk:seg(t,14.85,15.3),phase:t*4.6+2.4,swing:0.5,y:0.09,seed:3,
        armR:waveBack>0?[-2.4+Math.sin(t*5)*0.3,-0.45]:undefined, // membalas lambaian Bu Sari
        head:[0.26*(1-waveBack),-0.65*waveBack],expr:[-0.6+0.35*waveBack,0.38,0.92]});
   }
