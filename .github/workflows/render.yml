@@ -1,0 +1,41 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "Bagian yang dirender"
+        required: true
+        type: choice
+        options: [B1]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chunk: 0, from: 0, to: 178 }
+          - { chunk: 1, from: 179, to: 357 }
+          - { chunk: 2, from: 358, to: 535 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - name: Render potongan ${{ matrix.chunk }}
+        env:
+          FROM: ${{ matrix.from }}
+          TO: ${{ matrix.to }}
+          OUT: frames
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node render.mjs
+      - name: Encode potongan
+        run: |
+          mkdir -p out
+          ffmpeg -y -framerate 30 -start_number ${{ matrix.from }} -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 17 -r 30 out/${{ inputs.part }}-chunk${{ matrix.chunk }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.part }}-chunk${{ matrix.chunk }}
+          path: out/${{ inputs.part }}-chunk${{ matrix.chunk }}.mp4
+          retention-days: 7
+          
